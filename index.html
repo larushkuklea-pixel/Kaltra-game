@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Kaltra – Dress Up Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-decor" id="bgDecor" aria-hidden="true"></div>
+
+<div class="app">
+
+  <!-- ============ TOP BAR ============ -->
+  <div class="topbar">
+    <div class="brand">💖 Kaltra <small>DRESS UP</small></div>
+    <nav class="top-nav" id="topNav">
+      <button class="nav-btn" data-view="home">🏠 Home</button>
+      <button class="nav-btn" data-view="game">🎀 Game</button>
+      <button class="nav-btn" data-view="gallery">🖼 Gallery</button>
+      <button class="nav-btn" data-view="about">📖 About</button>
+      <button class="nav-btn" data-view="settings">⚙ Settings</button>
+    </nav>
+    <div class="top-stats">
+      <div class="stat-pill">🪙 <span id="coinCount">0</span></div>
+      <div class="stat-pill">⭐ <span id="starCount">0</span></div>
+    </div>
+  </div>
+
+  <!-- ============ HOME ============ -->
+  <section class="view" id="view-home">
+    <div class="hero">
+      <div class="hero-text">
+        <h1>Vish kukullën<br>tënde të ëndrrave ✨</h1>
+        <p>Zgjidh një kukull, kombino fustane, flokë, makeup dhe aksesorë, dhe krijo look-un më të bukur Pink Princess!</p>
+        <div class="hero-menu">
+          <button class="btn" data-view="game">🎀 Luaj Tani</button>
+          <button class="btn ghost" data-view="gallery">🖼 Galeria</button>
+          <button class="btn ghost" data-view="about">📖 Rreth Lojës</button>
+          <button class="btn ghost" data-view="settings">⚙ Cilësimet</button>
+        </div>
+      </div>
+      <div class="doll-stage">
+        <div class="sparkle-ring"></div>
+        <svg viewBox="0 0 200 300" style="width:70%;height:70%;position:absolute;inset:0;margin:auto;">
+          <ellipse cx="100" cy="280" rx="70" ry="14" fill="#ff69b4" opacity=".25"/>
+          <path d="M100 60 C60 60 55 110 60 160 C64 210 55 250 60 270 L140 270 C145 250 136 210 140 160 C145 110 140 60 100 60 Z" fill="#ff8ec8"/>
+          <circle cx="100" cy="45" r="30" fill="#ffe0c2"/>
+          <path d="M70 35 C70 5 130 5 130 35 C130 55 120 30 100 30 C80 30 70 55 70 35 Z" fill="#7a3b28"/>
+          <circle cx="90" cy="48" r="3" fill="#6b2d5c"/>
+          <circle cx="110" cy="48" r="3" fill="#6b2d5c"/>
+          <path d="M92 58 Q100 63 108 58" stroke="#e75480" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M100 180 L100 250 M100 250 L80 268 M100 250 L120 268" stroke="#ff4fa3" stroke-width="10" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="view" id="view-about">
+    <div class="page-shell">
+      <h2>📖 Rreth Kaltra</h2>
+      <div class="about-card">
+        <h3>Çfarë është Kaltra?</h3>
+        <p>Kaltra është një lojë "Dress Up" (Vish Kukullën) e dedikuar për vajzat e vogla. Zgjidh një nga tri kukullat, pastaj vishe atë me fustane, këpucë, flokë, makeup dhe aksesorë për të krijuar një outfit unik e të bukur në temën Pink Princess.</p>
+      </div>
+      <div class="about-card">
+        <h3>Si luhet?</h3>
+        <div class="steps">
+          <div><span>👑</span>Zgjidh kukullën</div>
+          <div><span>👗</span>Zgjidh një kategori</div>
+          <div><span>✨</span>Kliko ose tërhiq objektin mbi kukull</div>
+          <div><span>💾</span>Ruaj ose shkarko outfit-in</div>
+        </div>
+      </div>
+      <div class="about-card">
+        <h3>Rreth autorit</h3>
+        <p>Kaltra u krijua me shumë dashuri si një projekt front-end, duke përdorur vetëm HTML5, CSS3 dhe JavaScript të pastër (Vanilla ES6) — pa asnjë framework.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section class="view" id="view-game">
+    <div class="doll-wrap" style="margin-bottom:14px;">
+      <div class="doll-tabs" id="dollTabs"></div>
+    </div>
+
+    <div class="game-layout">
+      <!-- Left: categories -->
+      <div class="panel">
+        <div class="cat-list" id="catList"></div>
+        <hr style="border:none;border-top:2px dashed var(--secondary);margin:14px 0;">
+        <h3 style="font-size:.85rem;margin:0 0 8px;">🖼 Sfondi</h3>
+        <div class="bg-select" id="bgSelect"></div>
+      </div>
+
+      <!-- Center: doll stage -->
+      <div class="panel doll-center">
+        <div class="score-strip" style="justify-content:center;margin-bottom:10px;">
+          <div class="stat-pill">🏆 <span id="liveScore">0</span> pikë</div>
+          <div class="stat-pill">👗 <span id="itemsWorn">0</span>/8</div>
+        </div>
+        <div class="doll-scene" id="dollScene">
+          <svg id="dollSvg" viewBox="0 0 300 500" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div class="wear-fx" id="wearFx"></div>
+        </div>
+        <div class="action-row" style="margin-top:14px;">
+          <button class="btn small" id="btnPrevDoll">⬅ Doll</button>
+          <button class="btn small" id="btnNextDoll">Doll ➡</button>
+          <button class="btn small ghost" id="btnReset">↺ Reset</button>
+          <button class="btn small ghost" id="btnUndo">⬅ Undo</button>
+          <button class="btn small ghost" id="btnRedo">Redo ➡</button>
+        </div>
+        <div class="action-row" style="margin-top:8px;">
+          <button class="btn small" id="btnRandom">🎲 Random Outfit</button>
+          <button class="btn small" id="btnSurprise">🌟 Surprise Me</button>
+          <button class="btn small" id="btnChallenge">🏁 Challenge Me</button>
+        </div>
+        <div class="action-row" style="margin-top:8px;">
+          <button class="btn small" id="btnPreview">👀 Preview</button>
+          <button class="btn small" id="btnSave">💾 Save Outfit</button>
+          <button class="btn small" id="btnDownload">⬇ Download PNG</button>
+        </div>
+      </div>
+
+      <!-- Right: options -->
+      <div class="panel options-panel">
+        <h3 id="optTitle">👗 Dresses</h3>
+        <div class="options-grid" id="optGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="view" id="view-gallery">
+    <div class="page-shell" style="max-width:1100px;">
+      <h2>🖼 Galeria Ime</h2>
+      <p style="opacity:.75;">Këtu ruhen të gjitha outfit-et që ke krijuar.</p>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section class="view" id="view-settings">
+    <div class="page-shell">
+      <h2>⚙ Cilësimet</h2>
+
+      <div class="setting-row">
+        🎵 Background Music
+        <label class="switch"><input type="checkbox" id="toggleMusic"><span class="slider-tog"></span></label>
+      </div>
+      <div class="setting-row">
+        🔊 Sound Effects
+        <label class="switch"><input type="checkbox" id="toggleSfx" checked><span class="slider-tog"></span></label>
+      </div>
+      <div class="setting-row">
+        🌙 Dark Pink Mode
+        <label class="switch"><input type="checkbox" id="toggleDark"><span class="slider-tog"></span></label>
+      </div>
+      <div class="setting-row">
+        🗑 Reset Saved Data
+        <button class="btn small" id="btnResetData">Reset</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============ CONGRATULATIONS MODAL ============ -->
+<div class="modal-overlay" id="modalCongrats">
+  <div class="modal-box">
+    <h2>🎉 Congratulations!</h2>
+    <p>You created a beautiful outfit!</p>
+    <div class="stars-big" id="modalStars">★★★★★</div>
+    <p style="font-weight:700;">Total Score: <span id="modalScore">0</span></p>
+    <div id="modalBadges"></div>
+    <div class="modal-actions">
+      <button class="btn" id="modalSave">💾 Save Outfit</button>
+      <button class="btn ghost" id="modalPlayAgain">🔁 Play Again</button>
+      <button class="btn ghost" id="modalGallery">🖼 Go To Gallery</button>
+    </div>
+  </div>
+</div>
+
+<!-- Preview modal -->
+<div class="modal-overlay" id="modalPreview">
+  <div class="modal-box">
+    <h2>👀 Preview</h2>
+    <svg id="previewSvg" viewBox="0 0 300 500" style="width:220px;height:auto;"></svg>
+    <div class="modal-actions">
+      <button class="btn ghost" id="closePreview">Mbyll</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<footer class="credit">💖 Kaltra Dress Up Game — Built with pure HTML5, CSS3 &amp; Vanilla JS</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
